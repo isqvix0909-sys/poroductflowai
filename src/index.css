@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  body {
+    background-color: #000000;
+    letter-spacing: 0.005em;
+    overflow-x: clip;
+  }
+}
+
+@keyframes organicContourDrift {
+  0%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.34;
+  }
+  50% {
+    stroke-dashoffset: -120;
+    opacity: 0.6;
+  }
+}
+
+.organic-contour-drift {
+  stroke-dasharray: 280 28;
+  animation: organicContourDrift 14s ease-in-out infinite;
+}
+
+@keyframes frostedSignalFlow {
+  0% {
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.frosted-signal-flow {
+  stroke-dasharray: 42 138;
+  animation: frostedSignalFlow 4.2s linear infinite;
+}
+
+/* Signature frosted obsidian glass surfaces inspired by smoked glass cards over luminous backdrops */
+.frosted-obsidian-slab {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.068) 0%,
+    rgba(13, 13, 16, 0.72) 22%,
+    rgba(7, 7, 10, 0.86) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(26px) saturate(135%);
+  -webkit-backdrop-filter: blur(26px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.04),
+    0 20px 48px rgba(0, 0, 0, 0.52);
+}
+
+.frosted-obsidian-slab-active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(18, 18, 22, 0.76) 24%,
+    rgba(8, 8, 11, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 0 38px rgba(255, 255, 255, 0.06),
+    0 24px 54px rgba(0, 0, 0, 0.58);
+}
+
+.frosted-pill-dark {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(4, 4, 6, 0.78) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.frosted-pill-dark:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(14, 14, 18, 0.82) 100%);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.frosted-pill-white {
+  background: #ffffff;
+  color: #060608;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 26px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.frosted-pill-white:hover {
+  background: #f2f4f8;
+  box-shadow:
+    0 0 34px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.frosted-check-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .organic-contour-drift,
+  .frosted-signal-flow {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
